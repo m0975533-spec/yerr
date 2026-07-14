@@ -1,0 +1,214 @@
+//  Bolt movement Velocity   $5 Paypal  ////
+///////////////////////////////////////////
+
+//Menu Option
+
+self AddOption("Bolt Movement Menu", 7, "Get Exit Velocity", ::getexitvelocity);
+
+//Menu thread
+
+getexitvelocity()
+{
+self.pers["boltvelocity"] = self getVelocity();
+self iPrintLn("^3Exit Velocity: Saved");
+}
+
+//Paste in Bolt Movement threads
+        self Unlink();
+		waitframe();
+		self setVelocity(self.pers["boltvelocity"]);
+
+
+
+
+
+
+ninjeeFavela()
+{
+	for(;;)
+	{
+	self notifyOnPlayerCommand("ninjeeBreach", "+actionslot 1");
+	self waittill ("ninjeeBreach");
+	self setStance("stand");
+	self setOrigin((624.061, 57.9295, 252.045));
+	wait .7;
+	self setOrigin((879.061, 57.9295, 310.225));
+	}
+	wait .1;
+}
+
+ninjeeFavela2()
+{
+	for(;;)
+	{
+	self notifyOnPlayerCommand("ninjeeBreach", "+actionslot 3");
+	self waittill ("ninjeeBreach");
+	self setStance("stand");
+	self setOrigin((624.061, 57.9295, 252.045));
+	}
+	wait .1;
+}
+
+dklCPLunge() 
+{
+	self setOrigin((891.813, 1933.9, 310.625));
+	for(;;)
+	{
+	self notifyOnPlayerCommand("dklCPLunge", "+actionslot 1");
+	self waittill ("dklCPLunge");
+	self setVelocity(( -2880, -2600, 150));
+	wait .1;
+	//self setVelocity((0, 0, 0));
+	}
+}
+
+
+koepaLag1()
+{
+    self endon("stopkoepa1");
+    for(;;)
+    {
+    self notifyOnPlayerCommand("togglelag1", "+actionslot 2");
+    self waittill("togglelag1");
+        if(self.CurrentMenu == "Closed")
+    {
+    setDvar("sv_padpackets", 0);
+    //self notify("NewRange");
+    //self thread goBullets(80000,2147483600);
+    //self.ebRange = "Everywhere";
+    self thread koepaLag2();
+    wait .1;
+    self notify("stopkoepa1");
+    }
+    }
+}
+    
+koepaLag2()
+{
+    self endon("stopkoepa2");
+    for(;;)
+    {
+    self notifyOnPlayerCommand("togglelag2", "+actionslot 2");
+    self waittill("togglelag2");
+        if(self.CurrentMenu == "Closed")
+    {
+    setDvar("sv_padPackets", 20000);
+    //self notify("NewRange");
+    //self thread goBullets(500,2);
+    //self.ebRange = "Off";
+    self thread koepaLag1();
+    wait .1;
+    self notify("stopkoepa2");
+    }
+    }
+}
+
+
+
+// mw2 cfg skree pack by @skskskfoxis
+// sv_padpackets 15000 (15 thousand)
+// com_maxfps 57
+//int skree timing "+attack;-attack;wait 77;+usereload;wait 1;weapnext;wait 1;-usereload;"
+
+//1 TIMESCALE
+
+//1. INTERVENTION SKREE BARREL ROLL
+
+set skreebarrel "+attack;-attack;wait 77;+usereload;wait 1;weapnext;wait 1;-usereload;wait 2;+forward;wait 1;+breath_sprint;wait 3;weapnext;wait 4;-breath_sprint;-forward;wait 1;weapnext;wait 55;weapnext"
+
+
+//2. INTERVENTION SKREE DOUBLE TAC KNIFE FLIP
+
+set skreetac "+attack;-attack;wait 77;+usereload;wait 1;weapnext;wait 1;-usereload;wait 2;+forward;wait 1;+breath_sprint;wait 3;weapnext;wait 4;-breath_sprint;-forward;wait 1;weapnext;wait 45;+forward;wait 1;+breath_sprint;wait 3;weapnext;wait 4;-breath_sprint;-forward;wait 1;weapnext"
+
+
+//3. INTERVENTION SKREE REEF (SKWEEF)
+
+set skweef "+attack;-attack;wait 77;+usereload;wait 1;weapnext;wait 1;-usereload;wait 1;+forward;wait 1;+breath_sprint;wait 1;weapnext;wait 1;-breath_sprint;-forward;wait 1;weapnext;wait 1;+forward;+breath_sprint;wait 30;weapnext;wait 20;-forward;-breath_sprint;+stance;-stance"
+
+
+//4. INTERVENTION BARREL SKREE REEF (BARREL SKWEEF)
+
+set barrelskweef "+attack;-attack;wait 77;+usereload;wait 1;weapnext;wait 1;-usereload;wait 1;+forward;wait 1;+breath_sprint;wait 3;weapnext;wait 4;-breath_sprint;-forward;wait 1;weapnext;wait 40;+forward;+breath_sprint;wait 30;weapnext;wait 20;-forward;-breath_sprint;+stance;-stance"
+
+
+//5. INTERVENTION SKREE LUNGE
+
+set SkreeKnife "+attack;-attack;wait 77;+usereload;wait 1;weapnext;wait 1;-usereload;wait 2;+forward;wait 1;+breath_sprint;wait 3;weapnext;wait 4;-breath_sprint;-forward;wait 1;weapnext;wait 2;+attack;wait 1;-attack;wait 3;+melee;wait 1;-melee;wait 5;weapnext"
+
+
+//6. INTERVENTION SKREE RPG FAKE SHOT
+
+set SkreeRPG "+attack;-attack;wait 77;+usereload;wait 1;weapnext;wait 1;-usereload;wait 1;+speed_throw;wait 1;weapnext;wait 1;weapnext;wait 2;+attack;wait 1;-attack;wait 40;-speed_throw;wait 1;weapnext"
+
+
+//7. INTERVENTION SKREE RIOT SHIELD BASH
+
+set SkreeRiot "+attack;-attack;wait 77;+usereload;wait 1;weapnext;wait 1;-usereload;wait 2;+forward;wait 1;+breath_sprint;wait 3;weapnext;wait 4;-breath_sprint;-forward;wait 1;weapnext;wait 3;+melee;wait 1;-melee;wait 5;weapnext"
+
+
+//8. INTERVENTION SKREE V-SCOPE ( LOOK UP AND DOWN BY HAND )
+
+set SkreeVscope "+attack;-attack;wait 77;+usereload;wait 1;weapnext;wait 1;-usereload;wait 30;weapnext"
+
+
+//9. INTERVENTION SKREE KILLSTREAK
+
+set SkreeKS "+attack;-attack;wait 77;+usereload;wait 1;+actionslot 4;-actionslot 4;wait 1;-usereload;wait 30;weapnext"
+
+
+//10. INTERVENTION SKREE FAKE JITTER
+
+set SkreeJitter "+attack;-attack;wait 77;+usereload;wait 1;weapnext;wait 1;-usereload;wait 1;+forward;wait 1;+breath_sprint;wait 1;weapnext;wait 1;-breath_sprint;-forward;wait 1;weapnext;wait 1;+attack;-attack;wait 1;+speed_throw;-speed_throw;wait 4;+attack;-attack;wait 4;+attack;-attack;wait 4;+attack;-attack;wait 4;+attack;-attack;wait 4;+attack;-attack;wait 4;+attack;-attack;wait 10;weapnext;"
+
+//11. SPAS-12 SKREE INTER SHOT
+
+set SkreeInter "+attack;-attack;wait 109;+usereload;wait 1;weapnext;wait 1;-usereload;wait 2;+forward;wait 1;+breath_sprint;wait 3;weapnext;wait 4;-breath_sprint;-forward;wait 1;weapnext;wait 2;+attack;wait 1;-attack;wait 3;+usereload;-usereload;wait 15;weapnext"
+
+//12. SPAS-12 SKREE INTER SHOT + Silent shot
+
+set SkreeInterEquip "+attack;-attack;wait 109;+usereload;wait 1;weapnext;wait 1;-usereload;wait 2;+forward;wait 1;+breath_sprint;wait 3;weapnext;wait 4;-breath_sprint;-forward;wait 1;weapnext;wait 2;+attack;wait 1;-attack;wait 3;+frag;wait 1;-frag;wait 1;;+usereload;-usereload;wait 15;weapnext"
+
+
+
+/////////////////////////////////
+
+//.25 TIMESCALE
+
+//1. INTERVENTION SKREE BARREL ROLL //done
+
+set slowskreebarrel "+attack;-attack;wait 303;+usereload;wait 4;weapnext;wait 4;-usereload;wait 8;+forward;wait 4;+breath_sprint;wait 12;weapnext;wait 16;-breath_sprint;-forward;wait 4;weapnext;wait 210;weapnext"
+
+
+//2. INTERVENTION SKREE DOUBLE TAC KNIFE FLIP //done
+
+set slowskreetac "+attack;-attack;wait 303;+usereload;wait 4;weapnext;wait 4;-usereload;wait 8;+forward;wait 4;+breath_sprint;wait 12;weapnext;wait 16;-breath_sprint;-forward;wait 4;weapnext;wait 180;+forward;wait 4;+breath_sprint;wait 12;weapnext;wait 16;-breath_sprint;-forward;wait 4;weapnext"
+
+
+//3. INTERVENTION SKREE REEF (SKWEEF) //done
+
+set slowskweef "+attack;-attack;wait 303;+usereload;wait 4;weapnext;wait 4;-usereload;wait 4;+forward;wait 4;+breath_sprint;wait 4;weapnext;wait 4;-breath_sprint;-forward;wait 4;weapnext;wait 4;+forward;+breath_sprint;wait 120;weapnext;wait 80;-forward;-breath_sprint;+stance;-stance"
+
+
+//4. INTERVENTION BARREL SKREE REEF (BARREL SKWEEF) //done
+
+set slowbarrelskweef "+attack;-attack;wait 303;+usereload;wait 4;weapnext;wait 4;-usereload;wait 4;+forward;wait 4;+breath_sprint;wait 12;weapnext;wait 16;-breath_sprint;-forward;wait 4;weapnext;wait 160;+forward;+breath_sprint;wait 120;weapnext;wait 80;-forward;-breath_sprint;+stance;-stance"
+
+
+//5. INTERVENTION SKREE LUNGE //done
+
+set slowSkreeKnife "+attack;-attack;wait 303;+usereload;wait 4;weapnext;wait 4;-usereload;wait 8;+forward;wait 4;+breath_sprint;wait 12;weapnext;wait 16;-breath_sprint;-forward;wait 4;weapnext;wait 8;+attack;wait 4;-attack;wait 12;+melee;wait 4;-melee;wait 20;weapnext"
+
+
+//6. INTERVENTION SKREE RPG FAKE SHOT //done
+
+set slowSkreeRPG "+attack;-attack;wait 303;+usereload;wait 4;weapnext;wait 4;-usereload;wait 4;+speed_throw;wait 4;weapnext;wait 4;weapnext;wait 8;+attack;wait 4;-attack;wait 160;-speed_throw;wait 4;weapnext"
+
+
+//7. INTERVENTION SKREE RIOT SHIELD BASH //done
+
+set slowSkreeRiot "+attack;-attack;wait 303;+usereload;wait 4;weapnext;wait 4;-usereload;wait 8;+forward;wait 4;+breath_sprint;wait 12;weapnext;wait 16;-breath_sprint;-forward;wait 4;weapnext;wait 12;+melee;wait 4;-melee;wait 20;weapnext"
+
+//8. INTERVENTION SKREE KILLSTREAK //done 
+
+set slowSkreeKS "+attack;-attack;wait 303;+usereload;wait 4;+actionslot 4;-actionslot 4;wait 4;-usereload;wait 120;weapnext"
